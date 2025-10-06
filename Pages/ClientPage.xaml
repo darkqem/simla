@@ -1,0 +1,98 @@
+﻿<Page x:Class="simla.ClientPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Клиенты" 
+      Height="600" 
+      Width="800">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+        <Grid Margin="20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- === Текущий клиент === -->
+        <GroupBox Grid.Row="1" Header="Информация о клиенте" Margin="0,0,0,10">
+            <StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,5">
+                    <TextBlock Text="ID клиента:" Width="120" VerticalAlignment="Center"/>
+                    <TextBox x:Name="txtClientId" Width="200" IsEnabled="False" Margin="5"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Margin="0,5">
+                    <TextBlock Text="ФИО:" Width="120" VerticalAlignment="Center"/>
+                    <TextBox x:Name="txtFullName" Width="200" Margin="5"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Margin="0,5">
+                    <TextBlock Text="Телефон:" Width="120" VerticalAlignment="Center"/>
+                    <TextBox x:Name="txtPhoneNumber" Width="200" Margin="5"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
+                    <Button x:Name="btnSave" Content="Сохранить" Width="100" Margin="5" Click="BtnSave_Click"/>
+                    <Button x:Name="btnDelete" Content="Удалить" Width="100" Margin="5" Click="BtnDelete_Click"/>
+                </StackPanel>
+            </StackPanel>
+        </GroupBox>
+
+        <!-- === Навигация === -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10">
+            <Button x:Name="btnPrevious" Content="Предыдущий" Width="100" Margin="5" Click="BtnPrevious_Click"/>
+            <Button x:Name="btnNext" Content="Следующий" Width="100" Margin="5" Click="BtnNext_Click"/>
+            <Button x:Name="btnToggleAdd" Content="Добавить нового" Width="100" Margin="5" Click="BtnToggleAdd_Click"/>
+        </StackPanel>
+
+        <!-- === Форма отчета === -->
+        <GroupBox Grid.Row="3" Header="Сформировать отчёт по клиентам" Margin="0,10">
+            <StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,5">
+                    <TextBlock Text="Период с:" VerticalAlignment="Center" Margin="5" Width="80"/>
+                    <DatePicker x:Name="dpReportStart" Width="150" Margin="5"/>
+                    <TextBlock Text="по:" VerticalAlignment="Center" Margin="5" Width="30"/>
+                    <DatePicker x:Name="dpReportEnd" Width="150" Margin="5"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Margin="0,5">
+                    <TextBlock Text="Формат отчёта:" VerticalAlignment="Center" Margin="5" Width="80"/>
+                    <ComboBox x:Name="cmbReportFormat" Width="150" Margin="5">
+                        <ComboBoxItem Content="PDF" IsSelected="True"/>
+                        <ComboBoxItem Content="Excel"/>
+                    </ComboBox>
+                </StackPanel>
+
+                <Button x:Name="btnGenerateReport" Content="Сформировать отчёт" Width="200" Margin="5" Click="BtnGenerateReport_Click"/>
+            </StackPanel>
+        </GroupBox>
+
+        <!-- === Добавление нового клиента === -->
+        <GroupBox x:Name="grpAddForm" Grid.Row="4" Header="Добавить нового клиента" Visibility="Collapsed" Margin="0,10">
+            <StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,5">
+                    <TextBlock Text="ID клиента:" Width="120" VerticalAlignment="Center"/>
+                    <TextBox x:Name="txtNewClientId" Width="200" IsEnabled="False" Margin="5"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Margin="0,5">
+                    <TextBlock Text="ФИО:" Width="120" VerticalAlignment="Center"/>
+                    <TextBox x:Name="txtNewFullName" Width="200" Margin="5"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Margin="0,5">
+                    <TextBlock Text="Телефон:" Width="120" VerticalAlignment="Center"/>
+                    <TextBox x:Name="txtNewPhoneNumber" Width="200" Margin="5"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
+                    <Button x:Name="btnAddSave" Content="Сохранить" Width="100" Margin="5" Click="BtnAddSave_Click"/>
+                    <Button x:Name="btnAddCancel" Content="Отмена" Width="100" Margin="5" Click="BtnAddCancel_Click"/>
+                </StackPanel>
+            </StackPanel>
+        </GroupBox>
+
+        </Grid>
+    </ScrollViewer>
+</Page>
